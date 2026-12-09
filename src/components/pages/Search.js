@@ -35,7 +35,7 @@ const Search = () => {
 
     const getSearchItemFoods = async () => {
         try {
-            const data = await fetch("https://proxy.corsfix.com/?https://www.swiggy.com/dapi/landing/PRE_SEARCH?lat=28.63270&lng=77.21980");
+            const data = await fetch("https://corsproxy.io/?key=58ba2851&url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Flanding%2FPRE_SEARCH%3Flat%3D28.63270%26lng%3D77.21980");
             const json = await data.json();
             const grid = json?.data?.cards?.find((c) => c?.card?.card?.imageGridCards);
             setFood(grid?.card?.card?.imageGridCards?.info || []);
@@ -59,7 +59,7 @@ const Search = () => {
 
     const getSearchSuggestions = async () => {
         try {
-            const data = await fetch(`https://proxy.corsfix.com/?https://www.swiggy.com/dapi/restaurants/search/suggest?lat=28.63270&lng=77.21980&str=${searchText}&trackingId`);
+            const data = await fetch(`https://corsproxy.io/?key=58ba2851&url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Frestaurants%2Fsearch%2Fsuggest%3Flat%3D28.63270%26lng%3D77.21980%26str%3D${searchText}%26trackingId`);
             const json = await data.json();
             setSuggestions(json?.data?.suggestions || []);
         } catch (error) {
@@ -78,7 +78,7 @@ const Search = () => {
     const getSearchByRes = async () => {
         setSearchByRes(null);
         try {
-            const data = await fetch(`https://proxy.corsfix.com/?https://www.swiggy.com/dapi/restaurants/search/v3?lat=28.63270&lng=77.21980&str=${searchName}&trackingId=f4bf9f71-4940-c5c6-5167-b375cd1c3b56&submitAction=ENTER&queryUniqueId=8e6985cd-451f-828c-6d19-8f4dec46f809`);
+            const data = await fetch(`https://corsproxy.io/?key=58ba2851&url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Frestaurants%2Fsearch%2Fv3%3Flat%3D28.63270%26lng%3D77.21980%26str%3D${searchName}%26trackingId%3Df4bf9f71-4940-c5c6-5167-b375cd1c3b56%26submitAction%3DENTER%26queryUniqueId%3D`);
             const json = await data.json();
             const groupMap = json?.data?.cards?.find((c) => c?.groupedCard)?.groupedCard?.cardGroupMap;
             const result = isDish === "RESTAURANT" ? groupMap?.RESTAURANT : groupMap?.DISH;
