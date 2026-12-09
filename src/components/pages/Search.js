@@ -35,7 +35,7 @@ const Search = () => {
 
     const getSearchItemFoods = async () => {
         try {
-            const data = await fetch("https://corsproxy.io/?key=58ba2851&url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Flanding%2FPRE_SEARCH%3Flat%3D28.63270%26lng%3D77.21980");
+            const data = await fetch("https://www.corsproxy.net/?u=https://www.swiggy.com/dapi/landing/PRE_SEARCH?lat=28.7040592&lng=77.10249019999999");
             const json = await data.json();
             const grid = json?.data?.cards?.find((c) => c?.card?.card?.imageGridCards);
             setFood(grid?.card?.card?.imageGridCards?.info || []);
