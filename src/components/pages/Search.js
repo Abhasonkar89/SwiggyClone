@@ -59,7 +59,7 @@ const Search = () => {
 
     const getSearchSuggestions = async () => {
         try {
-            const data = await fetch(`https://corsproxy.io/?key=58ba2851&url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Frestaurants%2Fsearch%2Fsuggest%3Flat%3D28.63270%26lng%3D77.21980%26str%3D${searchText}%26trackingId`);
+            const data = await fetch(`https://www.corsproxy.net/?u=https://www.swiggy.com/dapi/restaurants/search/suggest?lat=28.7040592&lng=77.10249019999999&str=${searchText}&trackingId=undefined&includeIMItem=true`);
             const json = await data.json();
             setSuggestions(json?.data?.suggestions || []);
         } catch (error) {
@@ -78,7 +78,7 @@ const Search = () => {
     const getSearchByRes = async () => {
         setSearchByRes(null);
         try {
-            const data = await fetch(`https://corsproxy.io/?key=58ba2851&url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Frestaurants%2Fsearch%2Fv3%3Flat%3D28.63270%26lng%3D77.21980%26str%3D${searchName}%26trackingId%3Df4bf9f71-4940-c5c6-5167-b375cd1c3b56%26submitAction%3DENTER%26queryUniqueId%3D`);
+            const data = await fetch(`https://www.corsproxy.net/?u=https://www.swiggy.com/dapi/restaurants/search/v3?lat=28.7040592&lng=77.10249019999999&str=${searchName}&trackingId=undefined&submitAction=SUGGESTION&queryUniqueId=ade3c3ed-8093-34f4-7c5d-8fe2199ec5d6&metaData=%7B%22type%22%3A%22DISH%22%2C%22data%22%3A%7B%22vegIdentifier%22%3A%22NA%22%2C%22cloudinaryId%22%3A%22Autosuggest%2FTop%2520200%2520queries%2FPizza.png%22%2C%22dishFamilyId%22%3A%22846647%22%2C%22dishFamilyIds%22%3A%5B%22846647%22%5D%7D%2C%22businessCategory%22%3A%22SWIGGY_FOOD%22%2C%22displayLabel%22%3A%22Dish%22%7D`);
             const json = await data.json();
             const groupMap = json?.data?.cards?.find((c) => c?.groupedCard)?.groupedCard?.cardGroupMap;
             const result = isDish === "RESTAURANT" ? groupMap?.RESTAURANT : groupMap?.DISH;
