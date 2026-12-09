@@ -1,8 +1,8 @@
 # Demo
 
-https://github.com/vaibhav1281/SwiggyClone/assets/93854530/363b58a2-c3be-41f8-af8f-f4d689730f1c
+//https://github.com/vaibhav1281/SwiggyClone/assets/93854530/363b58a2-c3be-41f8-af8f-f4d689730f1c
 
-https://github.com/vaibhav1281/SwiggyClone/assets/93854530/1c954dea-65ed-4688-9afe-091a7c6c6793
+//https://github.com/vaibhav1281/SwiggyClone/assets/93854530/1c954dea-65ed-4688-9afe-091a7c6c6793
 
  To install the necessary depende
 
@@ -76,3 +76,7 @@ Here is an example of how you might import and use `react-responsive` in your `A
 In this example, we are using `react-responsive` to create a responsive layout for our application. The `.container
 
 
+`
+The answer as it came, status and headers included:
+    curl 'https://www.corsproxy.net/?u=https://httpbin.org/anything/fetch-me'
+`
